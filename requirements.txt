@@ -1,0 +1,32 @@
+# ─── Core ─────────────────────────────────────────────────────────────────────
+ultralytics       # YOLOv11 framework
+torch
+torchvision
+opencv-python
+numpy
+Pillow
+
+# ─── Data & Visualization ─────────────────────────────────────────────────────
+pandas
+matplotlib
+seaborn
+plotly
+
+# ─── Notebooks ────────────────────────────────────────────────────────────────
+jupyter
+ipykernel
+ipywidgets
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+PyYAML
+tqdm
+scikit-learn
+albumentations
+
+# ─── Export & Deployment ──────────────────────────────────────────────────────
+onnx
+onnxruntime
+
+# ─── Logging & Experiment Tracking ───────────────────────────────────────────
+# wandb==0.17.4            # uncomment to enable W&B experiment tracking
+# mlflow==2.14.1           # uncomment to enable MLflow tracking

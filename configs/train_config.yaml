@@ -1,0 +1,38 @@
+# Training configuration for YOLOv11 ship detection
+# Pass this file to src/training/train.py
+
+model: yolov11s.pt        # pre-trained weights (downloads automatically)
+data: configs/dataset.yaml
+
+# ─── Core hyperparameters ────────────────────────────────────────────────────
+epochs: 100
+batch: 16
+imgsz: 640
+device: 0                 # GPU index; use 'cpu' for CPU-only
+workers: 8
+
+# ─── Optimiser ───────────────────────────────────────────────────────────────
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3
+
+# ─── Augmentation ────────────────────────────────────────────────────────────
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+flipud: 0.0
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.0
+
+# ─── Saving & Logging ────────────────────────────────────────────────────────
+project: models/checkpoints
+name: yolov11s_ship_v1
+save_period: 10           # save checkpoint every N epochs
+patience: 50              # early stopping patience

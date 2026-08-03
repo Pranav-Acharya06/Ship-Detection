@@ -1,0 +1,84 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+pip-wheel-metadata/
+*.pyo
+*.pyd
+*.pyc
+
+# ─── Virtual Environments ─────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+*.env
+
+# ─── Jupyter Notebooks ────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+*-checkpoint.ipynb
+
+# ─── VS Code ──────────────────────────────────────────────────────────────────
+.vscode/
+*.code-workspace
+
+# ─── YOLO / Ultralytics ───────────────────────────────────────────────────────
+runs/
+wandb/
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.engine
+*.torchscript
+*.pb
+*.mlmodel
+*.mlpackage
+
+# ─── Model Weights & Checkpoints ─────────────────────────────────────────────
+models/checkpoints/
+models/exported/
+
+# ─── Datasets ─────────────────────────────────────────────────────────────────
+datasets/raw/
+datasets/processed/
+datasets/final/
+
+*.zip
+*.tar
+*.tar.gz
+
+!datasets/sample_images/
+
+# ─── Outputs ──────────────────────────────────────────────────────────────────
+outputs/
+
+# ─── OS & Misc ────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+.idea/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Python Cache
+.cache/
+
+*.orig
+.python-version

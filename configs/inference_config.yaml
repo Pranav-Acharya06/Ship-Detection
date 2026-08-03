@@ -1,0 +1,20 @@
+# Inference configuration for YOLOv11 ship detection
+
+weights: models/checkpoints/best.pt
+source: datasets/sample_images/   # image folder, video file, or stream URL
+
+# ─── Detection thresholds ────────────────────────────────────────────────────
+conf: 0.25          # minimum confidence score
+iou: 0.45           # NMS IoU threshold
+max_det: 300        # maximum detections per image
+
+# ─── Output ──────────────────────────────────────────────────────────────────
+save: true
+save_txt: false     # save results as .txt label files
+save_conf: false    # include confidence in saved labels
+project: outputs/predictions
+name: run1
+
+# ─── Device ──────────────────────────────────────────────────────────────────
+device: 0           # GPU index; use 'cpu' for CPU-only
+imgsz: 640
