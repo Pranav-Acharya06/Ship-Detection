@@ -1,17 +1,15 @@
 # Ship Detection — Project Plan
 
 ## Overview
-End-to-end ship detection and classification pipeline using **YOLOv11**, trained on
-satellite/aerial imagery. The system identifies and localises ships in images and video
-streams, supporting both real-time inference and batch processing.
+End-to-end maritime vessel detection and classification pipeline using **YOLOv11**, trained on the 6-class Roboflow `ship-avafs` v3 dataset. Supports dataset preparation, offline/online augmentation, training, evaluation, image/video inference, and ONNX export.
 
 ---
 
 ## Goals
-- Achieve ≥ 0.85 mAP@0.5 on the validation set
+- Achieve ≥ 0.85 mAP@0.5 on the validation/test set across 6 vessel classes
 - Support inference on static images, video files, and live streams
 - Export a deployable model in ONNX format
-- Produce a reproducible training pipeline with documented configs
+- Maintain a reproducible, config-driven Python pipeline (`src/` + `configs/`)
 
 ---
 
@@ -19,66 +17,28 @@ streams, supporting both real-time inference and batch processing.
 
 | # | Phase | Description | Status |
 |---|-------|-------------|--------|
-| 1 | Data Collection | Gather raw satellite/aerial images with ship annotations | ⬜ Todo |
-| 2 | Data Preprocessing | Clean, resize, normalise, and split dataset | ⬜ Todo |
-| 3 | EDA | Exploratory data analysis and class distribution review | ⬜ Todo |
-| 4 | Model Configuration | Set up YOLOv11 config (hyperparams, augmentations) | ⬜ Todo |
-| 5 | Training | Train baseline model; iterate with hyperparameter tuning | ⬜ Todo |
-| 6 | Evaluation | Compute mAP, precision, recall; generate confusion matrix | ⬜ Todo |
-| 7 | Inference Pipeline | Build image/video inference scripts | ⬜ Todo |
-| 8 | Model Export | Export to ONNX; validate exported model | ⬜ Todo |
-| 9 | Documentation | Write final report and update README | ⬜ Todo |
-| 10 | Presentation | Prepare slides and demo | ⬜ Todo |
+| 1 | Data Collection | Selected `ship-avafs` v3 (10k images) after initial `Seaships7000` baseline | ✅ Done |
+| 2 | Data Preprocessing | Automated Roboflow download, train/val/test split, resize, offline aug | ✅ Done |
+| 3 | EDA | Class distribution summary & sample bbox preview (`visualize_annotations.py`) | ✅ Done |
+| 4 | Model Configuration | YAML configs for dataset, training, inference, export, augmentation | ✅ Done |
+| 5 | Training | Colab runs (`yolo11n`/`yolo11m`) + local CLI (`src/training/train.py`) | ✅ Done |
+| 6 | Evaluation | JSON/CSV metrics (`evaluate.py`) & latency/FPS (`benchmark.py`) | ✅ Done |
+| 7 | Inference Pipeline | Image, video, and stream inference (`src/inference/`) | ✅ Done |
+| 8 | Model Export | ONNX / TorchScript export (`src/inference/export_model.py`) | ✅ Done |
+| 9 | Documentation | Updated `README.md`, module docs, and `docs/dataset_and_experiments.md` | ✅ Done |
+| 10 | Testing & Demo | Unit/smoke tests in `tests/` passing; sample inference verified | ✅ Done |
 
 ---
 
 ## Dataset
-- **Source**: TBD (e.g., SAR-Ship, DOTA, custom annotated imagery)
+- **Source**: [Roboflow `ship-8qmp3/ship-avafs/3`](https://universe.roboflow.com/ship-8qmp3/ship-avafs/dataset/3) (10,000 images)
 - **Format**: YOLO annotation format (`.txt` bounding boxes)
-- **Split**: 70% train / 20% val / 10% test
-- **Classes**: TBD (e.g., cargo ship, tanker, sailboat, military vessel)
+- **Split**: 8,000 train / 1,500 val / 500 test (25% of `valid/` reserved for `test/`)
+- **Classes (6)**: `cargoship`, `cruise`, `fishingboat`, `passengership`, `sailboat`, `warship`
 
 ---
 
 ## Model
 - **Architecture**: YOLOv11 (Ultralytics)
-- **Backbone**: CSPDarknet / C3k2
-- **Input size**: 640×640 (default)
-- **Pre-trained weights**: YOLOv11n / YOLOv11s (ImageNet)
-
----
-
-## Tech Stack
-| Category | Tool |
-|----------|------|
-| Framework | Ultralytics YOLOv11 |
-| Language | Python 3.11 |
-| Deep Learning | PyTorch |
-| Image Processing | OpenCV, Pillow |
-| Augmentation | Albumentations |
-| Experiment Tracking | WandB / MLflow (optional) |
-| Notebooks | Jupyter |
-| Export | ONNX, TorchScript |
-
----
-
-## Folder Structure
-```
-Ship-Detection/
-├── configs/          # YAML configs for training and inference
-├── datasets/         # Raw, processed, and final datasets
-├── docs/             # Documentation and references
-├── models/           # Checkpoints and exported models
-├── notebooks/        # Jupyter notebooks for EDA and experiments
-├── outputs/          # Predictions, metrics, videos, images
-├── presentation/     # Slides, reports, and assets
-├── src/              # Source code (preprocessing, training, inference, evaluation)
-└── tests/            # Unit and integration tests
-```
-
----
-
-## Notes
-- All large files (weights, datasets, outputs) are excluded via `.gitignore`
-- Configs are version-controlled; dataset paths use relative references
-- Training runs are logged to `runs/` (gitignored)
+- **Input size**: 640×640
+- **Pre-trained weights**: `yolo11n.pt` / `yolo11s.pt` / `yolo11m.pt`
