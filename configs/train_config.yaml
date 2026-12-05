@@ -1,38 +1,45 @@
-# Training configuration for YOLOv11 ship detection
-# Pass this file to src/training/train.py
+# Training configuration for YOLOv11 Ship Detection
+# Run via: python src/training/train.py --config configs/train_config.yaml
 
-model: yolov11s.pt        # pre-trained weights (downloads automatically)
+# Base pretrained weights: yolo11n.pt (nano), yolo11s.pt (small), yolo11m.pt (medium)
+model: yolo11m.pt
 data: configs/dataset.yaml
 
 # ─── Core hyperparameters ────────────────────────────────────────────────────
-epochs: 100
+epochs: 50
 batch: 16
 imgsz: 640
-device: 0                 # GPU index; use 'cpu' for CPU-only
-workers: 8
+device: auto              # 'auto' selects GPU 0 if CUDA is available, else 'cpu'
+workers: 4                # Use 2 on Google Colab / low-core machines
+pretrained: true
+seed: 42
 
 # ─── Optimiser ───────────────────────────────────────────────────────────────
-optimizer: AdamW
+optimizer: auto           # Ultralytics auto-selects AdamW (lr0=0.001, momentum=0.9)
 lr0: 0.001
 lrf: 0.01
 momentum: 0.937
 weight_decay: 0.0005
 warmup_epochs: 3
 
-# ─── Augmentation ────────────────────────────────────────────────────────────
+# ─── Online Augmentation (matching core_training.ipynb & Yolov11.ipynb) ──────
 hsv_h: 0.015
 hsv_s: 0.7
 hsv_v: 0.4
 degrees: 0.0
 translate: 0.1
-scale: 0.5
+scale: 0.5                # Handles far-away & close-up vessels
 flipud: 0.0
-fliplr: 0.5
-mosaic: 1.0
-mixup: 0.0
+fliplr: 0.5               # Horizontal mirror flips
+mosaic: 1.0               # Multi-scale scene composition
+mixup: 0.15               # Reduces class overfitting
 
 # ─── Saving & Logging ────────────────────────────────────────────────────────
 project: models/checkpoints
-name: yolov11s_ship_v1
-save_period: 10           # save checkpoint every N epochs
-patience: 50              # early stopping patience
+name: ship10k_yolo11m
+exist_ok: true
+save: true
+save_period: -1           # -1 disables periodic intermediate epoch dumps
+patience: 10              # Early stopping patience
+plots: true
+copy_best_to_root: true   # Also copies best.pt & last.pt to models/checkpoints/

@@ -1,0 +1,11 @@
+# Model export configuration for YOLOv11 Ship Detection
+# Run via: python src/inference/export_model.py --config configs/export_config.yaml
+
+weights: models/checkpoints/best.pt
+format: onnx        # Supported: onnx, torchscript, tflite, engine
+imgsz: 640
+half: false         # FP16 quantization (GPU/ONNX/TensorRT)
+dynamic: false      # Dynamic batch/input axes for ONNX
+simplify: true      # Simplify ONNX graph
+opset: 17           # ONNX opset version
+output_dir: models/exported

@@ -45,7 +45,9 @@ wandb/
 *.mlpackage
 
 # ─── Model Weights & Checkpoints ─────────────────────────────────────────────
-models/checkpoints/
+models/checkpoints/*
+!models/checkpoints/README.md
+!models/checkpoints/best.pt
 models/exported/
 
 # ─── Datasets ─────────────────────────────────────────────────────────────────

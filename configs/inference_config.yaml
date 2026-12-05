@@ -1,7 +1,8 @@
-# Inference configuration for YOLOv11 ship detection
+# Inference configuration for YOLOv11 Ship Detection
+# Run via: python src/inference/predict_image.py --config configs/inference_config.yaml
 
 weights: models/checkpoints/best.pt
-source: datasets/sample_images/   # image folder, video file, or stream URL
+source: datasets/sample_images/   # image file, folder, video file, or stream URL
 
 # ─── Detection thresholds ────────────────────────────────────────────────────
 conf: 0.25          # minimum confidence score
@@ -14,7 +15,8 @@ save_txt: false     # save results as .txt label files
 save_conf: false    # include confidence in saved labels
 project: outputs/predictions
 name: run1
+exist_ok: true
 
 # ─── Device ──────────────────────────────────────────────────────────────────
-device: 0           # GPU index; use 'cpu' for CPU-only
+device: auto        # 'auto' selects GPU 0 if CUDA is available, else 'cpu'
 imgsz: 640

@@ -1,0 +1,10 @@
+[project]
+name = "ship-detection-yolov11"
+version = "0.1.0"
+description = "End-to-end maritime vessel detection pipeline using Ultralytics YOLOv11."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

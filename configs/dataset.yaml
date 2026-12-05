@@ -1,22 +1,12 @@
-# Dataset configuration for YOLOv11 ship detection
-# Update paths before training
-
-path: datasets/final   # root dataset directory (relative to project root)
+path: datasets/final
 train: images/train
 val: images/val
 test: images/test
-
-# Number of classes
-nc: 1
-
-# Class names
+nc: 6
 names:
-  0: ship
-
-# Optional: uncomment and add more classes as needed
-# nc: 4
-# names:
-#   0: cargo_ship
-#   1: tanker
-#   2: sailboat
-#   3: military_vessel
+  0: cargoship
+  1: cruise
+  2: fishingboat
+  3: passengership
+  4: sailboat
+  5: warship
