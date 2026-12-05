@@ -1,18 +1,16 @@
 # notebooks/
 
-Jupyter notebooks for exploration, experimentation, and visualisation.
-These are **not** production code — use `src/` for reusable scripts.
+Chronological Colab notebooks documenting the evolution of the project.
+For reproducible production runs, use the modular pipeline in `src/` and `scripts/run_pipeline.py`.
 
-## Suggested Notebooks
+## Notebooks
 
-| Notebook | Purpose |
-|----------|---------|
-| `01_eda.ipynb` | Exploratory data analysis — class distribution, image stats |
-| `02_preprocessing.ipynb` | Prototype preprocessing steps before moving to scripts |
-| `03_training_experiments.ipynb` | Quick training runs and hyperparameter sweeps |
-| `04_evaluation.ipynb` | Visualise metrics, confusion matrix, PR curves |
-| `05_inference_demo.ipynb` | End-to-end inference demo on sample images |
+| Notebook | Description |
+|----------|-------------|
+| `01_initial_seaships7000.ipynb` | Initial baseline on `Seaships7000` (6 fine-grained classes, `yolo11n`, 0.986 mAP@50) |
+| `02_core_training_ship10k.ipynb` | Transition to generalised 6-class `ship-avafs` v3 (10k images), 25% val->test split, `yolo11m` with `mosaic`/`mixup`/`scale`/`fliplr` (API key redacted) |
+| `03_final_yolov11_pipeline.ipynb` | Final documented Colab workflow with Roboflow download, class count inspection, `yolo11n` training, and test image inference |
 
 ## Notes
 - `.ipynb_checkpoints/` is gitignored.
-- Clear outputs before committing notebooks to keep diffs clean.
+- Never hardcode `ROBOFLOW_API_KEY` inside notebooks; use Colab Secrets or environment variables.
