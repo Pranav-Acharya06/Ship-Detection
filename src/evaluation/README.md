@@ -1,15 +1,16 @@
 # src/evaluation/
 
-Scripts for evaluating model performance and generating metric reports.
+Scripts for evaluating model performance and benchmarking inference speed.
 
-## Planned Scripts
+## Implemented Scripts
 
 | Script | Purpose |
 |--------|---------|
-| `evaluate.py` | Run validation and compute mAP, precision, recall, F1 |
-| `confusion_matrix.py` | Generate and save the confusion matrix |
-| `pr_curve.py` | Plot precision-recall curves per class |
-| `benchmark.py` | Measure inference speed (FPS, latency) |
+| `evaluate.py` | Run Ultralytics validation on `val` or `test` and save JSON/CSV metrics + plots |
+| `benchmark.py` | Measure inference latency (avg/p95 ms) and throughput (FPS) for `.pt` or `.onnx` models |
 
-## Outputs
-Results are saved to `outputs/metrics/`.
+## Usage
+```bash
+python -m src.evaluation.evaluate --weights models/checkpoints/best.pt --split test
+python -m src.evaluation.benchmark --weights models/checkpoints/best.pt
+```
